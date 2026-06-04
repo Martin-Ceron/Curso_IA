@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\packages\OnMeet.Contracts\OnMeet.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\packages\OnMeet.Persistence\OnMeet.Persistence.csproj" />
   </ItemGroup>
 
 </Project>

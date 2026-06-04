@@ -1,4 +1,3 @@
--- On-Meet initial schema (reference only — do not run until DB provisioned)
--- Full DDL: docs/architecture.md section 13
-
--- See architecture.md for complete migration including extensions, enums, tables, and indexes.
+-- On-Meet schema is managed by EF Core migrations in packages/OnMeet.Persistence/Migrations/
+-- Apply via: dotnet run --project apps/api/OnMeet.Api (Development auto-migrates)
+-- Reference DDL: docs/architecture.md section 13

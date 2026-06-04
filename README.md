@@ -12,38 +12,82 @@ Videollamadas con transcripción en vivo, resúmenes IA y gestión de permisos (
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - [Node.js 20+](https://nodejs.org/)
+- [Docker](https://www.docker.com/) (PostgreSQL local)
 
 ## Estructura
 
 ```
-apps/web/              React + Vite + TypeScript
-apps/api/OnMeet.Api/   ASP.NET Core Web API + SignalR
-apps/api/OnMeet.Worker/ Background worker (summary jobs)
-packages/OnMeet.Contracts/ DTOs compartidos
+apps/web/                    React + Vite + TypeScript
+apps/api/OnMeet.Api/         ASP.NET Core Web API + SignalR
+apps/api/OnMeet.Worker/      Background worker (summary jobs)
+packages/OnMeet.Contracts/   DTOs compartidos
+packages/OnMeet.Persistence/ EF Core + PostgreSQL
 ```
 
-## Backend
+## Demo E2E — Meeting Summary (S03 → S04)
+
+### 1. Base de datos
 
 ```bash
-dotnet build OnMeet.sln
-dotnet run --project apps/api/OnMeet.Api
+cd infrastructure/docker
+docker compose up -d
 ```
 
-- API: https://localhost:5001 (ver `launchSettings.json`)
-- Swagger: `/swagger` (Development)
-- Health: `/health`
-- SignalR: `/hubs/meet-transcript`
+### 2. API (aplica migraciones + seed en Development)
 
-## Frontend
+```bash
+dotnet run --project apps/api/OnMeet.Api --launch-profile http
+```
+
+- API: http://localhost:5157
+- Swagger: http://localhost:5157/swagger
+- Health: http://localhost:5157/health
+
+### 3. Worker (procesa jobs de resumen)
+
+```bash
+dotnet run --project apps/api/OnMeet.Worker
+```
+
+### 4. Frontend
 
 ```bash
 cd apps/web
 npm install
+cp .env.example .env.local   # si no existe
 npm run dev
 ```
 
-Copia `.env.example` a `.env.local` y configura `VITE_API_URL`.
+- App: http://localhost:5173
+- Auth dev: header `X-Dev-User-Id` (automático como Host en el navegador)
+
+### URLs de demo (seed fijo)
+
+| Escenario | URL |
+|-----------|-----|
+| S04 resumen listo | http://localhost:5173/meets/22222222-2222-2222-2222-222222222201/summary |
+| S03 procesando → redirect | http://localhost:5173/meets/22222222-2222-2222-2222-222222222202/processing |
+| Historial | http://localhost:5173/history |
+
+**Dev user (Host):** `11111111-1111-1111-1111-111111111101`
+
+### API de resumen
+
+| Método | Ruta |
+|--------|------|
+| GET | `/api/v1/meets/{meetId}/summary` |
+| GET | `/api/v1/meets/{meetId}/summary/status` |
+| POST | `/api/v1/meets/{meetId}/summary/retry` |
+| GET | `/api/v1/meets/{meetId}/summary/download` |
+
+## Build
+
+```bash
+dotnet build OnMeet.sln
+cd apps/web && npm run build
+```
 
 ## Estado
 
-Scaffold inicial — endpoints y servicios son stubs (`501` / placeholders).
+- **Implementado:** flujo post-reunión S03/S04, PostgreSQL, worker LLM stub, UI Stitch (sidebar + resumen ES).
+- **Stub / fuera de alcance MVP actual:** STT en vivo, Firebase JWT, S3, SQS, S05–S08 completos.

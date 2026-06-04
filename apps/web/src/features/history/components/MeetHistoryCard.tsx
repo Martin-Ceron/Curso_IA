@@ -5,12 +5,13 @@ type MeetHistoryCardProps = {
   title: string
   date: string
   duration: string
+  to?: string
 }
 
-export function MeetHistoryCard({ meetId, title, date, duration }: MeetHistoryCardProps) {
+export function MeetHistoryCard({ meetId, title, date, duration, to }: MeetHistoryCardProps) {
   return (
     <Link
-      to={`/meets/${meetId}/summary`}
+      to={to ?? `/meets/${meetId}/summary`}
       className="block rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition hover:border-indigo-300"
     >
       <h3 className="font-medium text-gray-900">{title}</h3>

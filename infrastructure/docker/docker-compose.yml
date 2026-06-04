@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: onmeet-postgres
+    environment:
+      POSTGRES_DB: onmeet
+      POSTGRES_USER: onmeet
+      POSTGRES_PASSWORD: onmeet
+    ports:
+      - "5432:5432"
+    volumes:
+      - onmeet_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U onmeet -d onmeet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  onmeet_pg_data:

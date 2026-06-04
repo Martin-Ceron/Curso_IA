@@ -1,24 +1,29 @@
-import { ScreenPlaceholder } from '@/components/common/ScreenPlaceholder'
 import { MeetHistoryCard } from '@/features/history/components/MeetHistoryCard'
+import { DevSeedIds } from '@/lib/devSeed'
 
 export function HistoryPage() {
   return (
     <div className="mx-auto max-w-4xl p-8">
-      <ScreenPlaceholder
-        screenId="S06"
-        title="Meeting transcripts"
-        description="Search and open past transcribed meetings."
-      />
+      <h1 className="text-2xl font-semibold text-gray-900">Historial de transcripciones</h1>
+      <p className="mt-1 text-sm text-gray-600">Reuniones de demo (seed local).</p>
       <input
         type="search"
-        placeholder="Search meetings…"
-        className="mt-6 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+        placeholder="Buscar reuniones…"
+        disabled
+        className="mt-6 w-full cursor-not-allowed rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm"
       />
       <div className="mt-6 space-y-3">
         <MeetHistoryCard
-          meetId="00000000-0000-0000-0000-000000000001"
-          title="Sprint Planning"
-          date="Jun 1, 2026"
+          meetId={DevSeedIds.meetReadyId}
+          title="Sprint Planning — Q2"
+          date="1 jun 2026"
+          duration="58 min"
+        />
+        <MeetHistoryCard
+          meetId={DevSeedIds.meetProcessingId}
+          to={`/meets/${DevSeedIds.meetProcessingId}/processing`}
+          title="Sprint Planning — Q2 (processing demo)"
+          date="1 jun 2026"
           duration="58 min"
         />
       </div>

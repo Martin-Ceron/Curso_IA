@@ -13,7 +13,11 @@ export async function apiFetch<T>(
   })
 
   if (!response.ok) {
-    throw new Error(`API error ${response.status}: ${response.statusText}`)
+    const err = new Error(`API error ${response.status}: ${response.statusText}`) as Error & {
+      status: number
+    }
+    err.status = response.status
+    throw err
   }
 
   if (response.status === 204) {

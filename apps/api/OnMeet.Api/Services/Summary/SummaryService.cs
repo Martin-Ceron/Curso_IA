@@ -1,10 +1,7 @@
 namespace OnMeet.Api.Services.Summary;
 
-public sealed class SummaryService(ILLMProvider llmProvider)
+public sealed class SummaryService(ISummaryJobService summaryJobs)
 {
-    public Task EnqueueSummaryJobAsync(Guid meetId, CancellationToken cancellationToken)
-    {
-        // TODO: enqueue to SQS
-        return Task.CompletedTask;
-    }
+    public Task EnqueueSummaryJobAsync(Guid meetId, CancellationToken cancellationToken) =>
+        summaryJobs.EnqueueAsync(meetId, cancellationToken);
 }

@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? 'https://localhost:5001'
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5157'
 
 export const endpoints = {
   transcript: (meetId: string) => `${API_BASE}/api/v1/meets/${meetId}/transcript`,

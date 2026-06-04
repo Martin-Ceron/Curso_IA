@@ -1,16 +1,34 @@
 using OnMeet.Api.Hubs;
 using OnMeet.Api.Middleware;
+using OnMeet.Api.Authorization;
+using OnMeet.Api.Services.Auth;
 using OnMeet.Api.Services.Stt;
 using OnMeet.Api.Services.Storage;
 using OnMeet.Api.Services.Summary;
+using OnMeet.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter(
+                System.Text.Json.JsonNamingPolicy.CamelCase));
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHealthChecks();
 builder.Services.AddSignalR();
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddOnMeetPersistence(builder.Configuration);
+
+builder.Services.AddScoped<IUserContext, UserContext>();
+builder.Services.AddScoped<IMeetAuthorizationService, MeetAuthorizationService>();
+builder.Services.AddScoped<ISummaryReadService, SummaryReadService>();
+builder.Services.AddScoped<ISummaryJobService, SummaryJobService>();
+builder.Services.AddScoped<SummaryService>();
 
 builder.Services.AddCors(options =>
 {
@@ -27,17 +45,19 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddSingleton<ISTTProvider, DeepgramAdapter>();
 builder.Services.AddSingleton<ITranscriptStorage, S3TranscriptStorage>();
-builder.Services.AddSingleton<ILLMProvider, OpenAiLlmProviderStub>();
-builder.Services.AddSingleton<SummaryService>();
 
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseMiddleware<DevAuthMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    using var scope = app.Services.CreateScope();
+    await scope.ServiceProvider.GetRequiredService<IDbInitializer>().InitializeAsync();
 }
 
 app.UseHttpsRedirection();

@@ -1,15 +1,13 @@
-import type { ReactNode } from 'react'
-
 type SummarySectionProps = {
   title: string
-  children: ReactNode
+  children: React.ReactNode
 }
 
 export function SummarySection({ title, children }: SummarySectionProps) {
   return (
-    <section className="mt-8">
+    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-      <div className="mt-3">{children}</div>
+      <div className="mt-4 text-sm leading-relaxed text-gray-700">{children}</div>
     </section>
   )
 }
