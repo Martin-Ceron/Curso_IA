@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY packages/OnMeet.Contracts/ packages/OnMeet.Contracts/
+COPY apps/api/OnMeet.Worker/ apps/api/OnMeet.Worker/
+RUN dotnet restore apps/api/OnMeet.Worker/OnMeet.Worker.csproj
+RUN dotnet publish apps/api/OnMeet.Worker/OnMeet.Worker.csproj -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "OnMeet.Worker.dll"]

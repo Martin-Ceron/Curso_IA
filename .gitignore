@@ -1,0 +1,49 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+*.nupkg
+project.lock.json
+[Dd]ebug/
+[Rr]elease/
+.vs/
+
+# Node
+node_modules/
+dist/
+.npm
+*.local
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Test / coverage
+coverage/
+TestResults/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
