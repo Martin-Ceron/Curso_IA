@@ -13,10 +13,10 @@ export function SummaryPage() {
   if (isLoading) {
     return (
       <div className="animate-pulse space-y-6 p-8">
-        <div className="h-8 w-2/3 rounded bg-gray-200" />
-        <div className="h-4 w-1/3 rounded bg-gray-200" />
-        <div className="h-32 rounded-xl bg-gray-200" />
-        <div className="h-48 rounded-xl bg-gray-200" />
+        <div className="h-8 w-2/3 rounded bg-onmeet-surface" />
+        <div className="h-4 w-1/3 rounded bg-onmeet-surface" />
+        <div className="h-32 rounded-xl bg-onmeet-surface" />
+        <div className="h-48 rounded-xl bg-onmeet-surface" />
       </div>
     )
   }
@@ -25,9 +25,9 @@ export function SummaryPage() {
     const status = (error as Error & { status?: number }).status
     if (status === 404) {
       return (
-        <div className="p-8 text-center text-sm text-gray-600">
+        <div className="p-8 text-center text-sm text-onmeet-body">
           Resumen no disponible aún.{' '}
-          <a href={`/meets/${meetId}/processing`} className="text-indigo-600 hover:underline">
+          <a href={`/meets/${meetId}/processing`} className="font-semibold text-onmeet-primary hover:underline">
             Ver estado de procesamiento
           </a>
         </div>
@@ -36,8 +36,8 @@ export function SummaryPage() {
     if (status === 403) {
       return (
         <div className="p-8 text-center">
-          <h2 className="text-lg font-semibold text-gray-900">Sin acceso</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <h2 className="font-display text-lg font-black text-onmeet-dark">Sin acceso</h2>
+          <p className="mt-2 text-sm text-onmeet-body">
             No tienes permiso para ver este resumen.
           </p>
         </div>
@@ -45,17 +45,17 @@ export function SummaryPage() {
     }
     return (
       <div className="p-8 text-center">
-        <h2 className="text-lg font-semibold text-gray-900">No se pudo cargar el resumen</h2>
-        <p className="mt-2 text-sm text-gray-600">{error.message}</p>
+        <h2 className="font-display text-lg font-black text-onmeet-dark">No se pudo cargar el resumen</h2>
+        <p className="mt-2 text-sm text-onmeet-body">{error.message}</p>
       </div>
     )
   }
 
   if (!data) {
     return (
-      <div className="p-8 text-center text-sm text-gray-600">
+      <div className="p-8 text-center text-sm text-onmeet-body">
         Resumen no disponible. Si acaba de terminar la reunión,{' '}
-        <a href={`/meets/${meetId}/processing`} className="text-indigo-600 hover:underline">
+        <a href={`/meets/${meetId}/processing`} className="font-semibold text-onmeet-primary hover:underline">
           revisa el estado de procesamiento
         </a>
         .
@@ -76,8 +76,8 @@ export function SummaryPage() {
         </SummarySection>
         <BulletListSection title="Puntos clave" items={summary.keyPoints} />
         <BulletListSection title="Decisiones" items={summary.decisions} variant="decisions" />
-        <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">Action items</h2>
+        <section className="onmeet-card p-6">
+          <h2 className="font-display text-lg font-black text-onmeet-dark">Action items</h2>
           <div className="mt-4 space-y-2">
             {summary.actionItems.map((item) => (
               <ActionItemRow
@@ -89,7 +89,7 @@ export function SummaryPage() {
           </div>
         </section>
       </div>
-      <p className="flex items-center gap-1.5 text-xs text-gray-500">
+      <p className="flex items-center gap-1.5 text-xs text-onmeet-muted">
         <span aria-hidden>✨</span> Generado por IA
       </p>
     </div>

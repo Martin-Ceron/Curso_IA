@@ -9,10 +9,10 @@ import { TranscriptDetailPage } from '@/features/transcript/pages/TranscriptDeta
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="meets/:meetId" element={<MeetRoomPage />} />
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/history" replace />} />
         <Route path="history" element={<HistoryPage />} />
-        <Route path="meets/:meetId" element={<MeetRoomPage />} />
         <Route path="meets/:meetId/processing" element={<ProcessingPage />} />
         <Route path="meets/:meetId/summary" element={<SummaryPage />} />
         <Route path="meets/:meetId/transcript" element={<TranscriptDetailPage />} />

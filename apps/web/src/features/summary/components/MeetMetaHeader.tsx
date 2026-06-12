@@ -26,9 +26,9 @@ export function MeetMetaHeader({ meet, participants }: MeetMetaHeaderProps) {
   const duration = formatDuration(meet.durationSec)
 
   return (
-    <header className="border-b border-gray-200 pb-6">
-      <h1 className="text-2xl font-semibold text-gray-900">{meet.title}</h1>
-      <p className="mt-1 text-sm text-gray-500">
+    <header className="border-b border-onmeet-border-light pb-6">
+      <h1 className="onmeet-page-title">{meet.title}</h1>
+      <p className="mt-1 text-sm text-onmeet-muted">
         {date}
         {date && duration ? ' · ' : ''}
         {duration}

@@ -14,6 +14,7 @@ public sealed class OnMeetDbContext(DbContextOptions<OnMeetDbContext> options) :
     public DbSet<ActionItemEntity> ActionItems => Set<ActionItemEntity>();
     public DbSet<TranscriptPermissionEntity> TranscriptPermissions => Set<TranscriptPermissionEntity>();
     public DbSet<ProcessingJobEntity> ProcessingJobs => Set<ProcessingJobEntity>();
+    public DbSet<UserConsentEntity> UserConsents => Set<UserConsentEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -86,6 +87,14 @@ public sealed class OnMeetDbContext(DbContextOptions<OnMeetDbContext> options) :
             e.HasKey(x => x.Id);
             e.HasOne(x => x.Meet).WithMany().HasForeignKey(x => x.MeetId);
             e.HasIndex(x => new { x.Status, x.CreatedAt });
+        });
+
+        modelBuilder.Entity<UserConsentEntity>(e =>
+        {
+            e.ToTable("user_consents");
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => new { x.UserId, x.ConsentType, x.CopyVersion }).IsUnique();
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId);
         });
     }
 }

@@ -1,3 +1,5 @@
+import { devAuthHeaders } from '@/lib/auth/devAuth'
+
 export async function apiFetch<T>(
   url: string,
   options: RequestInit & { token?: string } = {},
@@ -7,6 +9,7 @@ export async function apiFetch<T>(
     ...rest,
     headers: {
       'Content-Type': 'application/json',
+      ...devAuthHeaders(),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },

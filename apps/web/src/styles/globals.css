@@ -1,18 +1,128 @@
 @import 'tailwindcss';
 
+/*
+ * On-Meet brand tokens (from on-meet.com public CSS)
+ * Primary: #7AB822 | Dark UI: #343a40 | Surface: #f7f8f9
+ * Fonts: Open Sans (body), Manrope (headings)
+ */
 @theme {
-  --color-primary: #111827;
-  --color-secondary: #6366f1;
-  --color-background: #ffffff;
-  --color-background-subtle: #f9fafb;
-  --color-border: #e5e7eb;
-  --color-text-secondary: #6b7280;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-onmeet-primary: #7ab822;
+  --color-onmeet-primary-dark: #66990e;
+  --color-onmeet-primary-light: #7abf11;
+  --color-onmeet-primary-subtle: #edf5e0;
+  --color-onmeet-dark: #343a40;
+  --color-onmeet-dark-panel: #252c33;
+  --color-onmeet-heading: #333333;
+  --color-onmeet-body: #5a5a5a;
+  --color-onmeet-muted: #6e7478;
+  --color-onmeet-tab-inactive: #cbcdcf;
+  --color-onmeet-surface: #f7f8f9;
+  --color-onmeet-surface-alt: #f8f9fb;
+  --color-onmeet-border: #e5e5e5;
+  --color-onmeet-border-light: #f1f1f1;
+  --color-onmeet-danger: #d9000a;
+
+  --font-sans: 'Open Sans', system-ui, sans-serif;
+  --font-display: 'Manrope', 'Open Sans', system-ui, sans-serif;
+
+  --radius-onmeet: 8px;
+  --radius-onmeet-lg: 12px;
+
+  --width-onmeet-sidebar: 300px;
+  --spacing-onmeet-sidebar: 300px;
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  background-color: var(--color-background-subtle);
-  color: var(--color-primary);
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-onmeet-surface);
+    color: var(--color-onmeet-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    color: var(--color-onmeet-heading);
+  }
+
+  a {
+    color: var(--color-onmeet-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-onmeet-primary-dark);
+  }
+
+  mark {
+    padding: 0.1em 0.25em;
+    border-radius: 2px;
+    background-color: var(--color-onmeet-dark);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .onmeet-btn-primary {
+    @apply rounded-lg bg-onmeet-primary px-4 py-2.5 text-sm font-bold text-white transition hover:bg-onmeet-primary-dark disabled:opacity-50;
+  }
+
+  .onmeet-btn-secondary {
+    @apply rounded-lg border border-onmeet-dark bg-white px-4 py-2.5 text-sm font-bold text-onmeet-dark transition hover:bg-onmeet-dark hover:text-white;
+  }
+
+  .onmeet-btn-ghost {
+    @apply text-sm font-medium text-onmeet-body transition hover:text-onmeet-heading;
+  }
+
+  .onmeet-card {
+    @apply rounded-lg border border-onmeet-border bg-white shadow-sm;
+  }
+
+  .onmeet-card-row {
+    @apply rounded-lg border border-onmeet-surface bg-onmeet-surface transition hover:bg-onmeet-dark hover:text-white;
+  }
+
+  .onmeet-input {
+    @apply w-full rounded-xl border border-onmeet-border px-3 py-2 text-sm font-bold text-onmeet-dark focus:border-onmeet-muted focus:outline-none focus:ring-1 focus:ring-onmeet-muted/25;
+  }
+
+  .onmeet-sidebar-item {
+    @apply rounded-lg px-3 py-2 text-sm font-medium capitalize text-onmeet-body transition hover:bg-onmeet-dark hover:font-black hover:text-white;
+  }
+
+  .onmeet-sidebar-item-active {
+    @apply rounded-lg bg-onmeet-dark px-3 py-2 text-sm font-black capitalize text-white;
+  }
+
+  .onmeet-page-title {
+    @apply font-display text-2xl font-bold text-onmeet-dark;
+  }
+
+  .onmeet-chip-primary {
+    @apply rounded bg-onmeet-primary-subtle px-2 py-0.5 text-xs font-bold text-onmeet-primary-dark;
+  }
+
+  .onmeet-chip-success {
+    @apply rounded bg-onmeet-primary-subtle px-2 py-0.5 text-xs font-bold text-onmeet-primary;
+  }
+
+  .onmeet-link-back {
+    @apply text-sm font-semibold text-onmeet-primary hover:text-onmeet-primary-dark;
+  }
+
+  .onmeet-spinner {
+    @apply h-12 w-12 animate-spin rounded-full border-4 border-onmeet-primary-subtle border-t-onmeet-primary;
+  }
 }

@@ -44,7 +44,7 @@ export function ProcessingPage() {
             type="button"
             onClick={() => retry.mutate()}
             disabled={retry.isPending}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="onmeet-btn-primary"
           >
             Reintentar
           </button>
@@ -75,14 +75,9 @@ function ProcessingLayout({
 }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-      {showSpinner && (
-        <div
-          className="mb-6 h-12 w-12 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600"
-          aria-hidden
-        />
-      )}
-      <h1 className="text-xl font-semibold text-gray-900">{message}</h1>
-      {detail && <p className="mt-2 max-w-md text-sm text-gray-600">{detail}</p>}
+      {showSpinner && <div className="onmeet-spinner mb-6" aria-hidden />}
+      <h1 className="font-display text-xl font-black text-onmeet-dark">{message}</h1>
+      {detail && <p className="mt-2 max-w-md text-sm text-onmeet-body">{detail}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   )

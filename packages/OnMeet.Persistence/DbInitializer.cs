@@ -19,7 +19,8 @@ public sealed class DbInitializer(
         if (await db.Users.AnyAsync(cancellationToken))
         {
             logger.LogInformation(
-                "Database already seeded. Demo meets: ready={ReadyId}, processing={ProcessingId}, dev user={UserId}",
+                "Database already seeded. Demo meets: live={LiveId}, ready={ReadyId}, processing={ProcessingId}, dev user={UserId}",
+                DevSeedIds.MeetLiveId,
                 DevSeedIds.MeetReadyId,
                 DevSeedIds.MeetProcessingId,
                 DevSeedIds.HostUserId);
@@ -54,12 +55,14 @@ public sealed class DbInitializer(
 
         SeedMeetReady(now, meetDate);
         SeedMeetProcessing(now, meetDate);
+        SeedMeetLive(now);
         SeedTranscriptSegments();
 
         await db.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Database seeded. Meet ready: {ReadyId} | Meet processing: {ProcessingId} | Dev user: {UserId}",
+            "Database seeded. Meet live: {LiveId} | Meet ready: {ReadyId} | Meet processing: {ProcessingId} | Dev user: {UserId}",
+            DevSeedIds.MeetLiveId,
             DevSeedIds.MeetReadyId,
             DevSeedIds.MeetProcessingId,
             DevSeedIds.HostUserId);
@@ -105,6 +108,38 @@ public sealed class DbInitializer(
                 CreatedAt = now,
             });
         }
+    }
+
+    private void SeedMeetLive(DateTimeOffset now)
+    {
+        var meetId = DevSeedIds.MeetLiveId;
+        var transcriptId = Guid.Parse("33333333-3333-3333-3333-333333333303");
+
+        var meet = new MeetEntity
+        {
+            Id = meetId,
+            HostUserId = DevSeedIds.HostUserId,
+            Title = "Daily Standup — Live Demo",
+            Status = MeetStatus.Live,
+            StartedAt = now.AddMinutes(-15),
+            DurationSec = null,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+        db.Meets.Add(meet);
+        AddParticipants(meetId, now);
+        AddTranscript(meetId, transcriptId, TranscriptStatus.Idle, now);
+
+        db.Summaries.Add(new SummaryEntity
+        {
+            Id = Guid.Parse("44444444-4444-4444-4444-444444444403"),
+            MeetId = meetId,
+            Status = SummaryStatus.Pending,
+            KeyPoints = [],
+            Decisions = [],
+            CreatedAt = now,
+            UpdatedAt = now,
+        });
     }
 
     private void SeedMeetProcessing(DateTimeOffset now, DateTimeOffset meetDate)

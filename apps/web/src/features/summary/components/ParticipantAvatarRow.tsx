@@ -26,13 +26,13 @@ export function ParticipantAvatarRow({ participants }: ParticipantAvatarRowProps
         <div
           key={p.userId}
           title={p.displayName}
-          className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-indigo-100 text-xs font-medium text-indigo-700"
+          className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-onmeet-primary-subtle font-display text-xs font-bold text-onmeet-primary"
         >
           {initials(p.displayName)}
         </div>
       ))}
       {overflow > 0 && (
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-gray-200 text-xs font-medium text-gray-600">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-onmeet-surface text-xs font-bold text-onmeet-muted">
           +{overflow}
         </div>
       )}

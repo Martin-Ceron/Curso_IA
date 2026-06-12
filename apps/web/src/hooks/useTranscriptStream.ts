@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createTranscriptHubConnection } from '@/lib/signalr/transcriptHub'
 import type { TranscriptSegment } from '@/lib/types/transcript'
 
-export function useTranscriptStream(meetId: string | undefined, token?: string) {
+export function useTranscriptStream(meetId: string | undefined) {
   const [segments, setSegments] = useState<TranscriptSegment[]>([])
   const [connectionStatus, setConnectionStatus] = useState<'connected' | 'reconnecting' | 'error'>(
     'reconnecting',
@@ -11,7 +11,7 @@ export function useTranscriptStream(meetId: string | undefined, token?: string) 
   useEffect(() => {
     if (!meetId) return
 
-    const connection = createTranscriptHubConnection(token)
+    const connection = createTranscriptHubConnection()
 
     connection.on('SegmentReceived', (segment: TranscriptSegment) => {
       setSegments((prev) => [...prev, segment])
@@ -31,7 +31,7 @@ export function useTranscriptStream(meetId: string | undefined, token?: string) 
     return () => {
       void connection.stop()
     }
-  }, [meetId, token])
+  }, [meetId])
 
   return { segments, connectionStatus }
 }

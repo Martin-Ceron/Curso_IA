@@ -2,9 +2,13 @@ using OnMeet.Api.Hubs;
 using OnMeet.Api.Middleware;
 using OnMeet.Api.Authorization;
 using OnMeet.Api.Services.Auth;
+using OnMeet.Api.Services.Consent;
+using OnMeet.Api.Services.History;
+using OnMeet.Api.Services.Permissions;
 using OnMeet.Api.Services.Stt;
 using OnMeet.Api.Services.Storage;
 using OnMeet.Api.Services.Summary;
+using OnMeet.Api.Services.Transcript;
 using OnMeet.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,6 +33,12 @@ builder.Services.AddScoped<IMeetAuthorizationService, MeetAuthorizationService>(
 builder.Services.AddScoped<ISummaryReadService, SummaryReadService>();
 builder.Services.AddScoped<ISummaryJobService, SummaryJobService>();
 builder.Services.AddScoped<SummaryService>();
+builder.Services.AddScoped<ITranscriptService, TranscriptService>();
+builder.Services.AddScoped<ITranscriptReadService, TranscriptReadService>();
+builder.Services.AddScoped<IHistoryService, HistoryService>();
+builder.Services.AddScoped<IPermissionService, PermissionService>();
+builder.Services.AddScoped<IConsentService, ConsentService>();
+builder.Services.AddSingleton<ILiveTranscriptBroadcaster, StubLiveTranscriptBroadcaster>();
 
 builder.Services.AddCors(options =>
 {

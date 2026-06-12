@@ -1,9 +1,16 @@
-export function TranscriptSearchBar() {
+type TranscriptSearchBarProps = {
+  value: string
+  onChange: (value: string) => void
+}
+
+export function TranscriptSearchBar({ value, onChange }: TranscriptSearchBarProps) {
   return (
     <input
       type="search"
-      placeholder="Search transcript…"
-      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+      placeholder="Buscar en la transcripción…"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="onmeet-input"
     />
   )
 }

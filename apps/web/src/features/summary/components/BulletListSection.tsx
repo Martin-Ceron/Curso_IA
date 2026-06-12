@@ -10,7 +10,7 @@ function DecisionItem({ text }: { text: string }) {
 
   return (
     <li>
-      <span className="font-semibold text-gray-900">{match[1]}:</span> {match[2]}
+      <span className="font-bold text-onmeet-dark">{match[1]}:</span> {match[2]}
     </li>
   )
 }
@@ -19,13 +19,13 @@ export function BulletListSection({ title, items, variant = 'default' }: BulletL
   const isDecisions = variant === 'decisions'
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
+    <section className="onmeet-card p-6">
+      <h2 className="font-display text-lg font-black text-onmeet-dark">{title}</h2>
       {variant === 'default' ? (
         <ul className="mt-4 space-y-3">
           {items.map((item) => (
-            <li key={item} className="flex gap-3 text-sm text-gray-700">
-              <span className="mt-0.5 text-indigo-600" aria-hidden>
+            <li key={item} className="flex gap-3 text-sm text-onmeet-body">
+              <span className="mt-0.5 font-bold text-onmeet-primary" aria-hidden>
                 ✓
               </span>
               <span>{item}</span>
@@ -33,14 +33,14 @@ export function BulletListSection({ title, items, variant = 'default' }: BulletL
           ))}
         </ul>
       ) : (
-        <ul className="mt-4 space-y-4 border-l-4 border-teal-700 pl-4 text-sm text-gray-700">
+        <ul className="mt-4 space-y-4 border-l-4 border-onmeet-primary pl-4 text-sm text-onmeet-body">
           {items.map((item) => (
             <DecisionItem key={item} text={item} />
           ))}
         </ul>
       )}
       {!isDecisions && items.length === 0 && (
-        <p className="mt-3 text-sm text-gray-500">Sin contenido.</p>
+        <p className="mt-3 text-sm text-onmeet-muted">Sin contenido.</p>
       )}
     </section>
   )

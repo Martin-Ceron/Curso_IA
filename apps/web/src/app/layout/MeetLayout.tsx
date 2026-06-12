@@ -7,10 +7,10 @@ type MeetLayoutProps = {
 
 export function MeetLayout({ children, sidebar }: MeetLayoutProps) {
   return (
-    <div className="flex min-h-[calc(100vh-65px)]">
-      <div className="flex-1 bg-gray-900 p-6 text-white">{children}</div>
+    <div className="flex min-h-screen">
+      <div className="flex-1 bg-onmeet-dark-panel p-6 text-white">{children}</div>
       {sidebar && (
-        <aside className="w-[360px] shrink-0 border-l border-gray-200 bg-white">{sidebar}</aside>
+        <aside className="w-[360px] shrink-0 border-l border-onmeet-border-light bg-white">{sidebar}</aside>
       )}
     </div>
   )
